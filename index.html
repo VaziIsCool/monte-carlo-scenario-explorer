@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo Scenario Explorer | M&A Financial Risk</title>
+<style>
+:root{--bg:#0b1018;--panel:#111a26;--panel2:#152131;--line:#25364a;--text:#eef3f8;--muted:#9aabba;--gold:#d8b56d;--teal:#58c7b2;--red:#e58b83;--blue:#8eb8e8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2a3a 0,#0b1018 45%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:28px 22px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.brand{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700;text-transform:uppercase}.tag{border:1px solid #42536a;color:#c3d0dd;border-radius:99px;padding:6px 11px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.04em;margin:10px 0 12px;max-width:850px}h1 span{color:var(--gold)}.intro{max-width:800px;color:var(--muted);font-size:16px;margin:0 0 24px}
+.toolbar{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:20px 0}
+.control label{display:flex;justify-content:space-between;color:#c5d0dc;font-size:12px;font-weight:650;margin-bottom:7px}.control select,.control input[type=number]{width:100%;background:#0b1420;color:var(--text);border:1px solid #35485d;border-radius:9px;padding:10px;font:inherit}.control input[type=range]{width:100%;accent-color:var(--gold);margin-top:7px}.hint{color:var(--muted);font-size:11px;margin-top:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.kpi,.panel{background:linear-gradient(145deg,#142131,#101925);border:1px solid var(--line);border-radius:16px}.kpi{padding:16px}.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.kpi .v{font-size:clamp(21px,3vw,30px);font-weight:750;letter-spacing:-.04em;margin:6px 0 2px}.kpi .s{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.panel{padding:18px;min-width:0}.panel h2{font-size:16px;margin:0 0 3px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:12px;margin-bottom:14px}.chart{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:7px 0 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.history{margin-top:14px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #263648;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.positive{color:var(--teal)}.negative{color:var(--red)}
+.assumption{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.assump{background:#0c1622;border:1px solid #25384b;border-radius:10px;padding:11px}.assump b{display:block;color:#e7edf4;font-size:13px}.assump span{color:var(--muted);font-size:11px}
+.note{border-left:3px solid var(--gold);background:#151e29;padding:13px 15px;border-radius:0 10px 10px 0;color:#bdc9d5;font-size:12px;margin-top:14px}.warning{border-left-color:var(--red)}.footer{margin-top:20px;color:#8596a8;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button{background:var(--gold);color:#111820;border:0;border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer}button.secondary{background:#1b2b3d;color:#d9e3ed;border:1px solid #40546b}button:hover{filter:brightness(1.08)}
+@media(max-width:850px){.toolbar{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:18px 13px 40px}.toolbar{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.assumption{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">Financial Modelling Portfolio · M&A Risk</div><div class="tag">Interactive model demonstration</div></div>
+<h1>Monte Carlo <span>Scenario Explorer</span></h1>
+<p class="intro">Explore how empirical resampling translates historical revenue-growth observations into a one-year forecast distribution — and test a downside-mitigation counterfactual. Adjust the assumptions, rerun the simulation and inspect the resulting range of outcomes.</p>
+<div class="toolbar">
+ <div class="control"><label for="company">Company / dataset</label><select id="company"><option value="Calian">Calian</option><option value="Serco">Serco</option><option value="DXC">DXC Technology</option></select><div class="hint">Each company retains its own currency and revenue basis.</div></div>
+ <div class="control"><label for="scenario">Scenario</label><select id="scenario"><option value="base">Historical baseline</option><option value="cf">Downside-mitigation counterfactual</option><option value="compare">Compare baseline vs counterfactual</option></select><div class="hint">Counterfactual is available for Serco and DXC only.</div></div>
+ <div class="control"><label for="trials">Simulation trials <b id="trialsVal">10,000</b></label><input id="trials" type="range" min="1000" max="50000" step="1000" value="10000"><div class="hint">More trials smooth the estimated distribution.</div></div>
+ <div class="control"><label for="mitigation">Downside severity reduction <b id="mitVal">25%</b></label><input id="mitigation" type="range" min="0" max="75" step="5" value="25"><div class="hint">Applied only to negative growth observations.</div></div>
+</div>
+<div class="kpis">
+ <div class="kpi"><div class="k">Median forecast</div><div class="v" id="median">—</div><div class="s" id="medianSub">50th percentile</div></div>
+ <div class="kpi"><div class="k">5th percentile</div><div class="v" id="p05">—</div><div class="s">Illustrative lower-tail outcome</div></div>
+ <div class="kpi"><div class="k">95th percentile</div><div class="v" id="p95">—</div><div class="s">Illustrative upper-tail outcome</div></div>
+ <div class="kpi"><div class="k">Probability of revenue decline</div><div class="v" id="prob">—</div><div class="s" id="probSub">Based on sampled growth observations</div></div>
+</div>
+<div class="grid">
+ <section class="panel"><h2>Forecast distribution</h2><div class="sub" id="distSub">One-year revenue outcomes from the bootstrap simulation</div><svg id="hist" class="chart" viewBox="0 0 720 300" role="img" aria-label="Histogram of simulated revenue outcomes"></svg><div class="legend"><span><i class="dot" style="background:var(--gold)"></i>Baseline / frequency</span><span><i class="dot" style="background:var(--teal)"></i>Counterfactual</span><span><i class="dot" style="background:var(--red)"></i>5th / 95th percentile</span></div></section>
+ <section class="panel"><h2>Historical Performance &amp; Probabilistic Forecast Corridor</h2><div class="sub" id="corridorSub">Actual revenue history, P5–P95 forecast corridor and representative Monte Carlo paths</div><svg id="historyChart" class="chart" viewBox="0 0 720 340" role="img" aria-label="Historical revenue with probabilistic forecast corridor and Monte Carlo simulation paths"></svg><div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Historical actuals</span><span><i class="dot" style="background:var(--gold)"></i>Baseline paths / corridor</span><span><i class="dot" style="background:var(--teal)"></i>Counterfactual paths / corridor</span><span><i class="dot" style="background:var(--red)"></i>P5 / P95 bounds</span></div><div class="sub" id="histNote"></div></section>
+</div>
+<div class="grid history">
+ <section class="panel"><h2>Historical growth observations</h2><div class="sub">These are the empirical values from which each simulated trial is sampled.</div><div class="tablewrap"><table><thead><tr><th>Fiscal year</th><th>Observed growth</th><th>Counterfactual growth</th></tr></thead><tbody id="growthRows"></tbody></table></div></section>
+ <section class="panel"><h2>Model mechanics</h2><div class="sub">What happens in each simulated trial</div>
+  <div class="assumption">
+   <div class="assump"><b>Sampling method</b><span>Empirical bootstrap, with replacement</span></div>
+   <div class="assump"><b>Forecast horizon</b><span>One fiscal year</span></div>
+   <div class="assump"><b>Starting revenue</b><span id="startRevenue">—</span></div>
+   <div class="assump"><b>Observation count</b><span id="obsCount">—</span></div>
+  </div>
+  <div class="note" id="scenarioExplanation">Each trial samples one historical growth observation and applies it to latest actual revenue.</div>
+  <div class="note warning"><b>Interpretation:</b> The counterfactual is a stylised sensitivity test, not a causal estimate of what an acquisition or integration programme would deliver. It does not model synergies, costs, margins, cash flow, leverage or macroeconomic shocks.</div>
+ </section>
+</div>
+<div class="footer"><span>Academic modelling demonstration · Based on uploaded 604 REPORT EXCEL.xlsx</span><span>Reproducible seeded simulation · No external data connection</span></div>
+</main>
+<script>
+const DATA = {"Calian":{"display":"Calian","currency":"C$","unit":"C$m","latestRevenue":787.733,"historicalYears":[2020,2021,2022,2023,2024,2025,2026],"historicalRevenue":[432.32,518.404,582.172,658.583,746.611,690.041,787.733],"bootstrapYears":[2021,2022,2023,2024,2026],"bootstrapGrowth":[0.1991210215,0.1230083101,0.1312515889,0.1336627274,0.1415741963],"notes":"Five valid annual growth observations. FY2025 is omitted from the bootstrap sample because the workbook flags a comparability issue. Latest continuing revenue: C$787.733m."},"Serco":{"display":"Serco","currency":"\u00a3","unit":"\u00a3m","latestRevenue":4876.8,"historicalYears":[2018,2019,2020,2021,2022,2023,2024,2025],"historicalRevenue":[2836.8,3248.4,3884.8,4424.6,4534.0,4873.8,4787.3,4876.8],"bootstrapYears":[2019,2020,2021,2022,2023,2024,2025],"bootstrapGrowth":[0.1450930626,0.1959118335,0.1389518122,0.02472539891,0.07494486105,-0.01774795847,0.01869529798],"notes":"Seven valid annual growth observations, FY2019\u2013FY2025. Revenue basis: reported group revenue. Latest revenue: \u00a34,876.8m."},"DXC":{"display":"DXC Technology","currency":"US$","unit":"US$m","latestRevenue":12644.0,"historicalYears":[2018,2019,2020,2021,2022,2023,2024,2025,2026],"historicalRevenue":[21733.0,20753.0,19577.0,17729.0,16265.0,14430.0,13667.0,12871.0,12644.0],"bootstrapYears":[2019,2020,2021,2022,2023,2024,2025,2026],"bootstrapGrowth":[-0.04509271615,-0.05666650605,-0.09439648567,-0.08257656946,-0.1128189364,-0.05287595288,-0.05824248189,-0.01763654728],"notes":"Eight valid annual growth observations, FY2019\u2013FY2026. Revenue basis: continuing operations. Latest revenue: US$12,644m."}};
+const $ = id => document.getElementById(id);
+let lastSeed = 20261224;
+function fmt(v,unit){const a=Math.abs(v);let s=a>=1000?(v/1000).toFixed(2)+'bn':a>=100?(v.toLocaleString('en-US',{maximumFractionDigits:0})):v.toLocaleString('en-US',{maximumFractionDigits:1});return (v<0?'−':'')+s+' '+unit;}
+function pct(v){return (v*100).toFixed(1)+'%';}
+function rng(seed){let t=seed>>>0;return ()=>{t+=0x6D2B79F5;let x=t;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return ((x^x>>>14)>>>0)/4294967296;};}
+function quantile(a,q){const s=[...a].sort((x,y)=>x-y),p=(s.length-1)*q,i=Math.floor(p),f=p-i;return s[i+1]===undefined?s[i]:s[i]+f*(s[i+1]-s[i]);}
+function stats(arr){return {median:quantile(arr,.5),p05:quantile(arr,.05),p95:quantile(arr,.95),decline:arr.filter(x=>x<0).length/arr.length,mean:arr.reduce((a,b)=>a+b,0)/arr.length};}
+function simulate(m,n,mit,seed,cf){const r=rng(seed),g=m.bootstrapGrowth.map(x=>cf&&x<0?x*(1-mit):x),out=new Array(n),draws=new Array(n);for(let i=0;i<n;i++){const x=g[Math.floor(r()*g.length)];draws[i]=x;out[i]=m.latestRevenue*(1+x);}return {out,g,draws};}
+function svgText(x,y,t,anchor='middle',fill='#91a2b4',size=11){return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-family="Inter,Arial">${t}</text>`;}
+function histogram(values,unit,overlay=null){
+ const svg=$('hist'),W=720,H=300,L=55,R=18,T=14,B=42,inner=W-L-R,ih=H-T-B;
+ const all=overlay?values.concat(overlay):values,min=Math.min(...all),max=Math.max(...all),pad=(max-min)*.08||1,lo=min-pad,hi=max+pad,bins=32;
+ const c1=Array(bins).fill(0),c2=Array(bins).fill(0);
+ values.forEach(v=>{let i=Math.min(bins-1,Math.floor((v-lo)/(hi-lo)*bins));c1[i]++;});
+ if(overlay)overlay.forEach(v=>{let i=Math.min(bins-1,Math.floor((v-lo)/(hi-lo)*bins));c2[i]++;});
+ const top=Math.max(...c1,...c2)*1.12,bw=inner/bins;let s='';
+ for(let i=0;i<5;i++){let y=T+ih*i/4;s+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#26394c"/>`+svgText(L-8,y+4,Math.round(top*(1-i/4)).toLocaleString(),'end');}
+ c1.forEach((c,i)=>{let h=c/top*ih,x=L+i*bw;if(overlay){let h2=c2[i]/top*ih;s+=`<rect x="${x+1}" y="${T+ih-h}" width="${Math.max(1,bw/2-1)}" height="${h}" rx="2" fill="#d8b56d" opacity=".88"><title>Baseline: ${c.toLocaleString()} trials</title></rect><rect x="${x+bw/2}" y="${T+ih-h2}" width="${Math.max(1,bw/2-1)}" height="${h2}" rx="2" fill="#58c7b2" opacity=".78"><title>Counterfactual: ${c2[i].toLocaleString()} trials</title></rect>`;}else{s+=`<rect x="${x+1}" y="${T+ih-h}" width="${Math.max(1,bw-2)}" height="${h}" rx="2" fill="#d8b56d" opacity=".82"><title>${c.toLocaleString()} trials</title></rect>`;}});
+ const markerSet=[{v:quantile(values,.5),c:'#d8b56d',label:overlay?'Base median':'Median'}];
+ if(overlay)markerSet.push({v:quantile(overlay,.5),c:'#58c7b2',label:'CF median'});
+ markerSet.push({v:quantile(values,.05),c:'#e58b83',label:'P5'},{v:quantile(values,.95),c:'#e58b83',label:'P95'});
+ markerSet.forEach(m=>{let x=L+(m.v-lo)/(hi-lo)*inner;s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ih}" stroke="${m.c}" stroke-width="2" stroke-dasharray="5 4"/>`+svgText(x,T+11,m.label,'middle',m.c,9);});
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,x=L+inner*i/4;s+=svgText(x,H-15,(v/1000).toFixed(2)+'k','middle');}
+ s+=svgText(W/2,H-1,'Forecast revenue ('+unit+')','middle','#aab8c7',10);svg.innerHTML=s;
+}
+function lineChart(m,base,adj,scenario,mit){
+ const svg=$('historyChart'),W=720,H=340,L=62,R=26,T=24,B=48,vals=m.historicalRevenue;
+ const baseStats=stats(base.out),adjStats=stats(adj.out),last=vals[vals.length-1];
+ const all=[...vals,baseStats.p05,baseStats.p95,adjStats.p05,adjStats.p95];
+ let min=Math.min(...all)*.94,max=Math.max(...all)*1.045;if(max===min)max=min+1;
+ const y=v=>T+(max-v)/(max-min)*(H-T-B),xHistEnd=L+(W-L-R)*.78,xForecast=W-R;
+ const xHist=i=>L+(xHistEnd-L)*i/(vals.length-1);
+ const xLast=xHist(vals.length-1),startY=y(last),forecastYear=Number(m.historicalYears[m.historicalYears.length-1])+1;
+ let s='';
+ for(let i=0;i<5;i++){let yy=T+(H-T-B)*i/4,v=max-(max-min)*i/4;s+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#26394c"/>`+svgText(L-9,yy+4,(v/1000).toFixed(1)+'k','end');}
+ // Forecast corridor polygons use all 10,000 simulated outcomes.
+ function corridor(st,color,label){let yp5=y(st.p05),yp95=y(st.p95),ym=y(st.median);s+=`<polygon points="${xLast},${startY} ${xForecast},${yp95} ${xForecast},${yp5}" fill="${color}" opacity=".16"><title>${label} P5–P95 forecast corridor</title></polygon>`;s+=`<line x1="${xLast}" y1="${startY}" x2="${xForecast}" y2="${yp95}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/><line x1="${xLast}" y1="${startY}" x2="${xForecast}" y2="${yp5}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/><line x1="${xLast}" y1="${startY}" x2="${xForecast}" y2="${ym}" stroke="${color}" stroke-width="3"><title>${label} median: ${fmt(st.median,m.unit)}</title></line>`;s+=`<circle cx="${xForecast}" cy="${yp5}" r="4" fill="${color}"><title>${label} P5: ${fmt(st.p05,m.unit)}</title></circle><circle cx="${xForecast}" cy="${yp95}" r="4" fill="${color}"><title>${label} P95: ${fmt(st.p95,m.unit)}</title></circle><circle cx="${xForecast}" cy="${ym}" r="5" fill="${color}" stroke="#0b1018" stroke-width="1.5"><title>${label} median: ${fmt(st.median,m.unit)}</title></circle>`;}
+ // Representative individual simulation paths: all are actual draws from the empirical bootstrap.
+ function paths(sim,color,label,count){for(let j=0;j<count;j++){let idx=Math.floor((j+.5)*sim.out.length/count),v=sim.out[idx],g=sim.draws[idx],yv=y(v);s+=`<line x1="${xLast}" y1="${startY}" x2="${xForecast}" y2="${yv}" stroke="${color}" stroke-width="1.15" opacity=".24"><title>${label} path ${j+1}: sampled growth ${pct(g)}; forecast ${fmt(v,m.unit)}</title></line>`;}}
+ if(scenario==='compare'&&m.display!=='Calian'){corridor(baseStats,'#d8b56d','Baseline');corridor(adjStats,'#58c7b2','Counterfactual');paths(base,'#d8b56d','Baseline',32);paths(adj,'#58c7b2','Counterfactual',32);}
+ else if(scenario==='cf'){corridor(adjStats,'#58c7b2','Counterfactual');paths(adj,'#58c7b2','Counterfactual',48);}
+ else {corridor(baseStats,'#d8b56d','Baseline');paths(base,'#d8b56d','Baseline',48);}
+ // Actual historical revenue series on top of forecast fan.
+ let pts=vals.map((v,i)=>[xHist(i),y(v)]);
+ s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#8eb8e8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+ pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#8eb8e8" stroke="#0b1018" stroke-width="1"><title>${m.historicalYears[i]} actual: ${fmt(vals[i],m.unit)}</title></circle>`+svgText(p[0],H-22,String(m.historicalYears[i]).replace('20','’'),'middle','#91a2b4',10);});
+ s+=`<line x1="${xForecast}" y1="${T}" x2="${xForecast}" y2="${H-B+2}" stroke="#53677e" stroke-dasharray="3 5"/>`+svgText(xForecast,H-22,'FY'+forecastYear,'middle','#e6edf5',11);
+ s+=svgText((xLast+xForecast)/2,T+12,'ONE-YEAR SIMULATION','middle','#aab8c7',9);
+ svg.innerHTML=s;
+ $('corridorSub').textContent=scenario==='compare'&&m.display!=='Calian'?'Historical actuals plus baseline and counterfactual P5–P95 corridors; 64 representative paths shown.':'Historical actuals plus the selected scenario P5–P95 corridor; 48 representative paths shown.';
+}
+function render(){const name=$('company').value,m=DATA[name],scenario=$('scenario').value,n=+$('trials').value,mit=+$('mitigation').value/100;let cf=scenario==='cf'||scenario==='compare';if(name==='Calian'&&cf){scenario==='compare'?null:$('scenario').value='base';cf=false;}
+$('trialsVal').textContent=n.toLocaleString();$('mitVal').textContent=Math.round(mit*100)+'%';
+const base=simulate(m,n,0,lastSeed,false),adj=simulate(m,n,mit,lastSeed,true);
+let chosen=cf?adj:base,st=stats(chosen.out);
+if(scenario==='compare'&&name!=='Calian'){st=stats(base.out);$('distSub').textContent='Baseline distribution shown; counterfactual comparison is overlaid in the KPI and table below.';}else{$('distSub').textContent=(cf?'Downside-mitigation counterfactual':'Historical baseline')+' · '+n.toLocaleString()+' bootstrap trials';}
+$('median').textContent=fmt(st.median,m.unit);$('p05').textContent=fmt(st.p05,m.unit);$('p95').textContent=fmt(st.p95,m.unit);$('prob').textContent=pct(st.decline);
+$('medianSub').textContent='Mean: '+fmt(st.mean,m.unit);$('probSub').textContent=pct(1-st.decline)+' probability of non-decline';
+histogram(chosen.out,m.unit,scenario==='compare'&&name!=='Calian'?adj.out:null);lineChart(m,base,adj,scenario,mit);
+$('startRevenue').textContent=fmt(m.latestRevenue,m.unit);$('obsCount').textContent=m.bootstrapGrowth.length+' annual observations';
+$('histNote').textContent=m.notes;
+let rows='';m.bootstrapGrowth.forEach((g,i)=>{let cg=g<0?g*(1-mit):g;rows+=`<tr><td>FY${m.bootstrapYears[i]}</td><td class="${g<0?'negative':'positive'}">${pct(g)}</td><td class="${cg<0?'negative':'positive'}">${pct(cg)}</td></tr>`;});$('growthRows').innerHTML=rows;
+$('scenarioExplanation').textContent=scenario==='compare'&&name!=='Calian'?`Baseline median ${fmt(stats(base.out).median,m.unit)} · Counterfactual median ${fmt(stats(adj.out).median,m.unit)}. Only negative observations are reduced in severity by ${Math.round(mit*100)}%; positive observations are unchanged.`:cf?`Counterfactual rule: each negative historical growth observation is multiplied by (1 − ${Math.round(mit*100)}%). Positive observations are unchanged. This adjusted empirical distribution is then bootstrapped.`:`Baseline rule: each trial randomly samples one observed historical growth rate with replacement and calculates forecast revenue = ${fmt(m.latestRevenue,m.unit)} × (1 + sampled growth).`;
+}
+$('company').addEventListener('change',()=>{if($('company').value==='Calian'&&$('scenario').value!=='base')$('scenario').value='base';$('scenario').querySelector('option[value="cf"]').disabled=$('company').value==='Calian';$('scenario').querySelector('option[value="compare"]').disabled=$('company').value==='Calian';render();});
+$('scenario').addEventListener('change',render);$('trials').addEventListener('input',render);$('mitigation').addEventListener('input',render);
+$('scenario').querySelector('option[value="cf"]').disabled=true;$('scenario').querySelector('option[value="compare"]').disabled=true;render();
+</script></body></html>
