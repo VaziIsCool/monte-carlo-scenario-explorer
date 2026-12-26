@@ -1,0 +1,196 @@
+{
+  "title": "Monte Carlo Scenario Modelling \u2014 M&A Financial Risk",
+  "method": {
+    "trials": 10000,
+    "horizon": "1 year",
+    "sampling": "empirical bootstrap with replacement",
+    "formula": "forecast_revenue = latest_actual_revenue * (1 + sampled_growth)",
+    "counterfactual_rule": "if growth < 0: adjusted_growth = growth * (1 - downside_reduction); otherwise unchanged",
+    "default_downside_reduction": 0.25,
+    "seed_for_reproducible_comparison": 20261224
+  },
+  "companies": {
+    "Calian": {
+      "display": "Calian",
+      "currency": "C$",
+      "unit": "C$m",
+      "latestRevenue": 787.733,
+      "historicalYears": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "historicalRevenue": [
+        432.32,
+        518.404,
+        582.172,
+        658.583,
+        746.611,
+        690.041,
+        787.733
+      ],
+      "bootstrapYears": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2026
+      ],
+      "bootstrapGrowth": [
+        0.1991210215,
+        0.1230083101,
+        0.1312515889,
+        0.1336627274,
+        0.1415741963
+      ],
+      "notes": "Five valid annual growth observations. FY2025 is omitted from the bootstrap sample because the workbook flags a comparability issue. Latest continuing revenue: C$787.733m."
+    },
+    "Serco": {
+      "display": "Serco",
+      "currency": "\u00a3",
+      "unit": "\u00a3m",
+      "latestRevenue": 4876.8,
+      "historicalYears": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "historicalRevenue": [
+        2836.8,
+        3248.4,
+        3884.8,
+        4424.6,
+        4534.0,
+        4873.8,
+        4787.3,
+        4876.8
+      ],
+      "bootstrapYears": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "bootstrapGrowth": [
+        0.1450930626,
+        0.1959118335,
+        0.1389518122,
+        0.02472539891,
+        0.07494486105,
+        -0.01774795847,
+        0.01869529798
+      ],
+      "notes": "Seven valid annual growth observations, FY2019\u2013FY2025. Revenue basis: reported group revenue. Latest revenue: \u00a34,876.8m."
+    },
+    "DXC": {
+      "display": "DXC Technology",
+      "currency": "US$",
+      "unit": "US$m",
+      "latestRevenue": 12644.0,
+      "historicalYears": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "historicalRevenue": [
+        21733.0,
+        20753.0,
+        19577.0,
+        17729.0,
+        16265.0,
+        14430.0,
+        13667.0,
+        12871.0,
+        12644.0
+      ],
+      "bootstrapYears": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "bootstrapGrowth": [
+        -0.04509271615,
+        -0.05666650605,
+        -0.09439648567,
+        -0.08257656946,
+        -0.1128189364,
+        -0.05287595288,
+        -0.05824248189,
+        -0.01763654728
+      ],
+      "notes": "Eight valid annual growth observations, FY2019\u2013FY2026. Revenue basis: continuing operations. Latest revenue: US$12,644m."
+    }
+  },
+  "reproducible_same_seed_results": {
+    "Calian_baseline": {
+      "mean": 902.385,
+      "median": 893.0235,
+      "p05": 884.6307,
+      "p95": 944.5872,
+      "prob_decline": 0.0,
+      "sd": 21.4761
+    },
+    "Serco_baseline": {
+      "mean": 5279.4285,
+      "median": 5242.2911,
+      "p05": 4790.2468,
+      "p95": 5832.2228,
+      "prob_decline": 0.1448,
+      "sd": 356.0767
+    },
+    "Serco_counterfactual_25pct": {
+      "mean": 5282.5617,
+      "median": 5242.2911,
+      "p05": 4811.8851,
+      "p95": 5832.2228,
+      "prob_decline": 0.1448,
+      "sd": 351.8279
+    },
+    "DXC_baseline": {
+      "mean": 11818.496,
+      "median": 11907.5821,
+      "p05": 11217.5174,
+      "p95": 12421.0035,
+      "prob_decline": 1.0,
+      "sd": 354.1618
+    },
+    "DXC_counterfactual_25pct": {
+      "mean": 12024.872,
+      "median": 12091.6865,
+      "p05": 11574.138,
+      "p95": 12476.7526,
+      "prob_decline": 1.0,
+      "sd": 265.6214
+    }
+  },
+  "caveats": [
+    "Calian FY2025 is excluded from valid bootstrap observations in workbook due to a comparability issue.",
+    "Small historical samples constrain the empirical distribution.",
+    "Counterfactual is a stylised user-defined sensitivity assumption, not causal evidence.",
+    "Revenue-only model; excludes synergies, integration costs, margins, cash flow, leverage and macro shocks.",
+    "Company currencies and reporting bases differ; do not compare absolute revenue amounts across companies."
+  ]
+}

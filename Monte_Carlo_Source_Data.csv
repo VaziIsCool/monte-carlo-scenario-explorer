@@ -1,0 +1,45 @@
+﻿company,data_type,fiscal_year,value,unit,note
+Calian,historical_revenue,2020,432.32,C$m,reported historical revenue
+Calian,historical_revenue,2021,518.404,C$m,reported historical revenue
+Calian,historical_revenue,2022,582.172,C$m,reported historical revenue
+Calian,historical_revenue,2023,658.583,C$m,reported historical revenue
+Calian,historical_revenue,2024,746.611,C$m,reported historical revenue
+Calian,historical_revenue,2025,690.041,C$m,reported historical revenue
+Calian,historical_revenue,2026,787.733,C$m,reported historical revenue
+Calian,bootstrap_growth,2021,0.1991210215,decimal,valid growth observation used in workbook
+Calian,bootstrap_growth,2022,0.1230083101,decimal,valid growth observation used in workbook
+Calian,bootstrap_growth,2023,0.1312515889,decimal,valid growth observation used in workbook
+Calian,bootstrap_growth,2024,0.1336627274,decimal,valid growth observation used in workbook
+Calian,bootstrap_growth,2026,0.1415741963,decimal,valid growth observation used in workbook
+Serco,historical_revenue,2018,2836.8,£m,reported historical revenue
+Serco,historical_revenue,2019,3248.4,£m,reported historical revenue
+Serco,historical_revenue,2020,3884.8,£m,reported historical revenue
+Serco,historical_revenue,2021,4424.6,£m,reported historical revenue
+Serco,historical_revenue,2022,4534,£m,reported historical revenue
+Serco,historical_revenue,2023,4873.8,£m,reported historical revenue
+Serco,historical_revenue,2024,4787.3,£m,reported historical revenue
+Serco,historical_revenue,2025,4876.8,£m,reported historical revenue
+Serco,bootstrap_growth,2019,0.1450930626,decimal,valid growth observation used in workbook
+Serco,bootstrap_growth,2020,0.1959118335,decimal,valid growth observation used in workbook
+Serco,bootstrap_growth,2021,0.1389518122,decimal,valid growth observation used in workbook
+Serco,bootstrap_growth,2022,0.02472539891,decimal,valid growth observation used in workbook
+Serco,bootstrap_growth,2023,0.07494486105,decimal,valid growth observation used in workbook
+Serco,bootstrap_growth,2024,-0.01774795847,decimal,valid growth observation used in workbook
+Serco,bootstrap_growth,2025,0.01869529798,decimal,valid growth observation used in workbook
+DXC,historical_revenue,2018,21733,US$m,reported historical revenue
+DXC,historical_revenue,2019,20753,US$m,reported historical revenue
+DXC,historical_revenue,2020,19577,US$m,reported historical revenue
+DXC,historical_revenue,2021,17729,US$m,reported historical revenue
+DXC,historical_revenue,2022,16265,US$m,reported historical revenue
+DXC,historical_revenue,2023,14430,US$m,reported historical revenue
+DXC,historical_revenue,2024,13667,US$m,reported historical revenue
+DXC,historical_revenue,2025,12871,US$m,reported historical revenue
+DXC,historical_revenue,2026,12644,US$m,reported historical revenue
+DXC,bootstrap_growth,2019,-0.04509271615,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2020,-0.05666650605,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2021,-0.09439648567,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2022,-0.08257656946,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2023,-0.1128189364,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2024,-0.05287595288,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2025,-0.05824248189,decimal,valid growth observation used in workbook
+DXC,bootstrap_growth,2026,-0.01763654728,decimal,valid growth observation used in workbook
